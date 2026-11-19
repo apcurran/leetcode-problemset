@@ -20,9 +20,7 @@ function arrayRankTransform(arr) {
     }
 
     return arr.map(function transformToRank(num) {
-        const rank = hashMap.get(num);
-
-        return rank;
+        return hashMap.get(num);
     });
 }
 
