@@ -10,10 +10,14 @@
         "lint": "npx oxlint --fix .",
         "lint:check": "npx oxlint .",
         "fmt": "npx oxfmt .",
-        "fmt:check": "npx oxfmt . --check"
+        "fmt:check": "npx oxfmt . --check",
+        "typecheck": "tsc --noEmit",
+        "typecheck:watch": "tsc --noEmit --watch"
     },
     "devDependencies": {
+        "@types/node": "^24.19.4",
         "oxfmt": "^0.78.0",
-        "oxlint": "^1.93.0"
+        "oxlint": "^1.93.0",
+        "typescript": "^7.0.2"
     }
 }
