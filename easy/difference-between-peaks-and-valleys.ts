@@ -1,3 +1,8 @@
+/**
+ * solution 1 -- iteration
+ * time: O(n)
+ * space: O(1)
+ */
 function peakValleyDifference(nums: number[]): number {
     let total = 0;
 
