@@ -1,12 +1,34 @@
+// /**
+//  * solution 1 -- brute force TLE
+//  * time: O(m * n)
+//  * time: O(1)
+//  */
+// function arrayChange(nums: number[], operations: number[][]): number[] {
+//     for (let [searchNum, replacementNum] of operations) {
+//         const replacementIndex = nums.indexOf(searchNum);
+//         nums[replacementIndex] = replacementNum;
+//     }
+
+//     return nums;
+// }
+
 /**
- * solution 1 -- brute force TLE
- * time: O(m * n)
- * time: O(1)
+ * solution 2 -- hash table
+ * time: O(m + n)
+ * time: O(m)
  */
 function arrayChange(nums: number[], operations: number[][]): number[] {
+    let positions = new Map<number, number>();
+
+    for (let i = 0; i < nums.length; i++) {
+        positions.set(nums[i], i);
+    }
+
     for (let [searchNum, replacementNum] of operations) {
-        const replacementIndex = nums.indexOf(searchNum);
-        nums[replacementIndex] = replacementNum;
+        const index = positions.get(searchNum)!;
+        nums[index] = replacementNum;
+        positions.delete(searchNum);
+        positions.set(replacementNum, index);
     }
 
     return nums;
